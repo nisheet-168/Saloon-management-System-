@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samya Salon — Where Beauty Finds Balance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1f3a2e;
+    --green-mid:#2c4d3c;
+    --ivory:#f6f1e7;
+    --ivory-soft:#efe6d5;
+    --gold:#b8874f;
+    --gold-soft:#d9b98a;
+    --blush:#e6c3b3;
+    --charcoal:#26251f;
+    --line: rgba(38,37,31,0.14);
+    --line-light: rgba(246,241,231,0.22);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ivory);
+    color:var(--charcoal);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--green-deep);
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(246,241,231,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1180px;margin:0 auto;padding:20px 32px;
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-size:1.35rem;
+    font-weight:500;
+    color:var(--green-deep);
+  }
+  .brand span{color:var(--gold);font-style:italic;font-weight:400;}
+  .nav-links{display:flex;gap:36px;font-size:0.95rem;}
+  .nav-links a{position:relative;padding-bottom:4px;color:var(--charcoal);}
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--green-deep);
+    padding:10px 22px;border-radius:2px;
+    font-size:0.88rem;
+    transition:background .25s ease, color .25s ease;
+  }
+  .nav-cta:hover{background:var(--green-deep);color:var(--ivory);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;}
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    display:block;width:22px;height:1px;background:var(--charcoal);position:relative;
+  }
+  .nav-toggle span::before{content:'';position:absolute;top:-7px;width:22px;height:1px;background:var(--charcoal);}
+  .nav-toggle span::after{content:'';position:absolute;top:7px;width:22px;height:1px;background:var(--charcoal);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:end;
+  }
+  .hero-eyebrow{
+    font-size:0.95rem;
+    color:var(--gold);
+    font-style:italic;
+    font-family:'Fraunces',serif;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.5rem);
+    line-height:1.04;
+    margin-bottom:28px;
+  }
+  .hero p{
+    font-size:1.08rem;
+    max-width:440px;
+    color:#4a4a40;
+    margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--green-deep);color:var(--ivory);
+    padding:15px 32px;border-radius:2px;font-size:0.92rem;
+    transition:background .25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--green-mid);}
+  .btn-text{
+    font-size:0.92rem;border-bottom:1px solid var(--charcoal);padding-bottom:3px;
+  }
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:3/4;
+    background:var(--green-deep);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .hero-visual img{
+    width:100%;height:100%;object-fit:cover;
+    position:absolute;inset:0;
+  }
+  .hero-visual::before{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(190deg, rgba(31,58,46,0) 45%, rgba(31,58,46,0.75) 100%),
+      radial-gradient(circle at 25% 15%, rgba(255,255,255,0.18), transparent 45%);
+  }
+  .hero-visual .tag{
+    position:absolute;bottom:26px;left:26px;right:26px;z-index:2;
+    background:rgba(246,241,231,0.94);
+    padding:18px 20px;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--green-deep);
+    border-left:3px solid var(--gold);
+  }
+
+  .hero-stats{
+    display:flex;gap:0;
+    margin-top:64px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .hero-stats div{flex:1;padding-right:24px;}
+  .hero-stats .num{
+    font-family:'Fraunces',serif;font-size:2rem;color:var(--gold);
+  }
+  .hero-stats .label{font-size:0.86rem;color:#5a5a4e;margin-top:4px;}
+
+  /* ---------- SCROLL REVEAL ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+    will-change:opacity, transform;
+  }
+  [data-reveal].in-view{opacity:1; transform:translateY(0);}
+  [data-reveal="left"]{transform:translateX(-36px);}
+  [data-reveal="left"].in-view{transform:translateX(0);}
+  [data-reveal="right"]{transform:translateX(36px);}
+  [data-reveal="right"].in-view{transform:translateX(0);}
+  [data-reveal="scale"]{transform:scale(0.92);}
+  [data-reveal="scale"].in-view{transform:scale(1);}
+  [data-reveal-group] > *{transition-delay:calc(var(--i, 0) * 90ms);}
+
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1 !important; transform:none !important; transition:none !important;}
+  }
+
+  /* ---------- FLOATING DECORATIVE SHAPES ---------- */
+  .float-shape{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+    filter:blur(1px);
+  }
+  @keyframes floatA{
+    0%,100%{transform:translateY(0) translateX(0) rotate(0deg);}
+    50%{transform:translateY(-26px) translateX(10px) rotate(10deg);}
+  }
+  @keyframes floatB{
+    0%,100%{transform:translateY(0) translateX(0) rotate(0deg);}
+    50%{transform:translateY(22px) translateX(-14px) rotate(-8deg);}
+  }
+  @keyframes spinSlow{
+    from{transform:rotate(0deg);} to{transform:rotate(360deg);}
+  }
+  @keyframes pulseGlow{
+    0%,100%{opacity:.5;} 50%{opacity:.9;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .float-shape, .spin-slow{animation:none !important;}
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:110px 0;}
+  .section-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-bottom:64px;
+    align-items:end;
+  }
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.1;}
+  .section-head p{color:#4a4a40;max-width:400px;font-size:1.02rem;}
+  .kicker{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:0.98rem;margin-bottom:14px;display:block;}
+
+  /* ---------- ABOUT ---------- */
+  /* ---------- GENDER TOGGLE ---------- */
+  .gender-toggle{
+    display:inline-flex;
+    border:1px solid var(--green-deep);
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:36px;
+  }
+  .gender-btn{
+    padding:11px 30px;
+    background:transparent;
+    border:none;
+    font-family:'Manrope',sans-serif;
+    font-size:0.88rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--green-deep);
+    cursor:pointer;
+    transition:background .25s ease, color .25s ease;
+  }
+  .gender-btn.active{
+    background:var(--green-deep);
+    color:var(--ivory);
+  }
+  .gender-btn:not(.active):hover{background:rgba(184,135,79,0.12);}
+
+  /* ---------- WELCOME MODAL ---------- */
+  .gender-modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(31,58,46,0.6);
+    backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .gender-modal-overlay.show{opacity:1;pointer-events:auto;}
+  .gender-modal{
+    background:var(--ivory);
+    width:100%;max-width:440px;
+    padding:46px 38px;
+    text-align:center;
+    border-radius:2px;
+    transform:translateY(12px);
+    transition:transform .35s ease;
+  }
+  .gender-modal-overlay.show .gender-modal{transform:translateY(0);}
+  .gender-modal .modal-kicker{
+    font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:0.9rem;display:block;margin-bottom:10px;
+  }
+  .gender-modal h3{font-size:1.7rem;margin-bottom:12px;}
+  .gender-modal p{color:#5a5a4e;font-size:0.95rem;margin-bottom:30px;}
+  .gender-modal-options{display:flex;gap:14px;}
+  .gender-modal-options button{
+    flex:1;padding:20px 12px;
+    border:1px solid var(--green-deep);
+    background:transparent;
+    font-family:'Fraunces',serif;
+    font-size:1.08rem;
+    color:var(--green-deep);
+    cursor:pointer;
+    border-radius:2px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .gender-modal-options button:hover{background:var(--green-deep);color:var(--ivory);}
+  .gender-modal-skip{
+    margin-top:20px;font-size:0.82rem;color:#8a8a7e;text-decoration:underline;
+    background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;
+  }
+  .gender-modal-skip:hover{color:var(--charcoal);}
+
+  @media (max-width:480px){
+    .gender-modal{padding:36px 26px;}
+    .gender-btn{padding:10px 20px;font-size:0.82rem;}
+  }
+
+  .about{background:var(--green-deep);color:var(--ivory);}
+  .about h2, .about .kicker{color:var(--ivory);}
+  .about .kicker{color:var(--gold-soft);}
+  .about-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;
+  }
+  .about-visual{
+    aspect-ratio:4/5;
+    background:var(--green-mid);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-visual img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(0.92);
+  }
+  .about p{color:rgba(246,241,231,0.82);font-size:1.05rem;margin-bottom:22px;max-width:520px;}
+  .about-values{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;
+    border-top:1px solid var(--line-light);padding-top:32px;
+  }
+  .about-values h4{font-family:'Fraunces',serif;font-weight:500;color:var(--gold-soft);font-size:1.1rem;margin-bottom:8px;}
+  .about-values p{font-size:0.92rem;color:rgba(246,241,231,0.72);margin-bottom:0;}
+
+  /* ---------- SERVICES ---------- */
+  .services-list{border-top:1px solid var(--line);}
+
+  .service-card{
+    border-bottom:1px solid var(--line);
+  }
+  .service-card summary{
+    list-style:none;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:84px 60px 1.3fr 1.5fr 110px 24px;
+    gap:20px;
+    align-items:center;
+    padding:20px 0;
+    transition:background .25s ease;
+  }
+  .service-card summary::-webkit-details-marker{display:none;}
+  .service-card summary:hover{background:rgba(184,135,79,0.06);}
+  .service-thumb{
+    width:84px;height:84px;border-radius:2px;overflow:hidden;background:var(--green-mid);
+  }
+  .service-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .service-card .idx{font-family:'Fraunces',serif;color:var(--gold);font-size:1rem;}
+  .service-card h3{font-size:1.2rem;font-weight:500;}
+  .service-card .desc{color:#5a5a4e;font-size:0.93rem;}
+  .service-card .price{text-align:right;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--green-deep);}
+  .service-chevron{
+    width:22px;height:22px;position:relative;justify-self:end;
+  }
+  .service-chevron::before, .service-chevron::after{
+    content:'';position:absolute;top:50%;width:9px;height:1.5px;background:var(--green-deep);
+    transition:transform .3s ease;
+  }
+  .service-chevron::before{left:2px;transform:rotate(35deg);}
+  .service-chevron::after{right:2px;transform:rotate(-35deg);}
+  .service-card[open] .service-chevron::before{transform:rotate(-35deg);}
+  .service-card[open] .service-chevron::after{transform:rotate(35deg);}
+
+  .service-detail{
+    padding:4px 0 32px 104px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+  }
+  .service-detail p{color:#4a4a40;font-size:0.98rem;margin-bottom:16px;max-width:480px;}
+  .service-facts{border-top:1px solid var(--line);padding-top:18px;}
+  .service-facts div{display:flex;justify-content:space-between;padding:8px 0;font-size:0.92rem;border-bottom:1px dotted var(--line);}
+  .service-facts .k{color:var(--gold);font-family:'Fraunces',serif;font-style:italic;}
+  .service-facts .v{color:var(--charcoal);text-align:right;max-width:220px;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-template-rows:repeat(2,220px);
+    gap:14px;
+  }
+  .gallery-grid div{border-radius:2px;overflow:hidden;position:relative;background:var(--green-mid);}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .gallery-grid div:hover img{transform:scale(1.04);}
+  .g1{grid-column:1/4;grid-row:1/3;}
+  .g2{grid-column:4/7;grid-row:1/2;}
+  .g3{grid-column:4/6;grid-row:2/3;}
+  .g4{grid-column:6/7;grid-row:2/3;}
+
+  /* ---------- TEAM ---------- */
+  .team-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .team-card{
+    position:relative;overflow:hidden;border-radius:2px;
+    aspect-ratio:3/4;background:var(--green-mid);
+  }
+  .team-card img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .team-card:hover img{transform:scale(1.08);}
+  .team-info{
+    position:absolute;left:0;right:0;bottom:0;padding:20px;
+    background:linear-gradient(0deg, rgba(31,58,46,0.92) 10%, rgba(31,58,46,0) 100%);
+  }
+  .team-info h4{font-family:'Fraunces',serif;font-weight:500;color:var(--ivory);font-size:1.1rem;}
+  .team-info p{color:var(--gold-soft);font-size:0.84rem;margin-top:2px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{border-top:1px solid var(--line);}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--green-deep);
+    transition:padding-left .25s ease;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary:hover{padding-left:8px;}
+  .faq-chevron{
+    width:20px;height:20px;position:relative;flex-shrink:0;margin-left:20px;
+  }
+  .faq-chevron::before, .faq-chevron::after{
+    content:'';position:absolute;top:50%;background:var(--gold);transition:transform .3s ease;
+  }
+  .faq-chevron::before{left:0;width:20px;height:1.5px;transform:translateY(-50%);}
+  .faq-chevron::after{left:50%;width:1.5px;height:20px;transform:translate(-50%,-50%);}
+  .faq-item[open] .faq-chevron::after{transform:translate(-50%,-50%) rotate(90deg); opacity:0;}
+  .faq-answer{padding:0 0 24px;max-width:640px;}
+  .faq-answer p{color:#4a4a40;font-size:0.98rem;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--ivory-soft);}
+  .testi-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .testi-card{background:var(--ivory-soft);padding:38px 32px;}
+  .testi-card p.quote{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.12rem;
+    color:var(--green-deep);line-height:1.5;margin-bottom:22px;
+  }
+  .testi-card .who{font-size:0.88rem;color:#5a5a4e;}
+  .testi-card .who strong{color:var(--charcoal);font-weight:600;}
+
+  /* ---------- BOOKING ---------- */
+  .booking{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;
+  }
+  .booking-info h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:20px;}
+  .booking-info p{color:#4a4a40;margin-bottom:32px;max-width:420px;}
+  .info-line{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .info-line:last-child{border-bottom:1px solid var(--line);}
+  .info-line .k{font-size:0.85rem;color:var(--gold);min-width:90px;font-family:'Fraunces',serif;font-style:italic;}
+  .info-line .v{font-size:0.95rem;}
+
+  form{display:flex;flex-direction:column;gap:18px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{font-size:0.82rem;color:#5a5a4e;margin-bottom:6px;display:block;}
+  input, select, textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:10px 2px;
+    font-family:'Manrope',sans-serif;
+    font-size:0.98rem;
+    color:var(--charcoal);
+    outline:none;
+    transition:border-color .25s ease;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--gold);}
+  textarea{resize:vertical;min-height:70px;}
+  .field{display:flex;flex-direction:column;}
+  .submit-btn{
+    margin-top:12px;
+    background:var(--green-deep);color:var(--ivory);
+    padding:16px 32px;border:none;border-radius:2px;
+    font-family:'Manrope',sans-serif;font-size:0.95rem;cursor:pointer;
+    transition:background .25s ease;
+    align-self:flex-start;
+  }
+  .submit-btn:hover{background:var(--green-mid);}
+  .form-note{font-size:0.82rem;color:#7a7a6e;}
+
+  /* ---------- CART BUTTON (NAV) ---------- */
+  .cart-btn{
+    position:relative;
+    display:inline-flex;align-items:center;gap:8px;
+    background:none;border:none;cursor:pointer;
+    font-family:'Manrope',sans-serif;font-size:0.88rem;color:var(--charcoal);
+    padding:8px 4px;
+  }
+  .cart-btn svg{width:20px;height:20px;stroke:var(--green-deep);}
+  .cart-count{
+    position:absolute;top:-2px;left:14px;
+    background:var(--gold);color:var(--ivory);
+    font-size:0.68rem;font-weight:700;
+    width:17px;height:17px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    line-height:1;
+  }
+  .cart-count.hidden{display:none;}
+
+  /* ---------- CART DRAWER ---------- */
+  .cart-overlay{
+    position:fixed;inset:0;z-index:210;
+    background:rgba(31,58,46,0.5);
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .cart-overlay.show{opacity:1;pointer-events:auto;}
+  .cart-drawer{
+    position:fixed;top:0;right:0;bottom:0;z-index:211;
+    width:100%;max-width:420px;
+    background:var(--ivory);
+    display:flex;flex-direction:column;
+    transform:translateX(100%);
+    transition:transform .35s cubic-bezier(.22,.61,.36,1);
+    box-shadow:-8px 0 30px rgba(0,0,0,0.15);
+  }
+  .cart-overlay.show .cart-drawer{transform:translateX(0);}
+  .cart-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 26px;border-bottom:1px solid var(--line);
+  }
+  .cart-head h3{font-size:1.35rem;}
+  .cart-close{background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--green-deep);line-height:1;}
+  .cart-items{flex:1;overflow-y:auto;padding:10px 26px;}
+  .cart-empty{padding:60px 0;text-align:center;color:#8a8a7e;font-size:0.95rem;}
+  .cart-row{
+    display:grid;grid-template-columns:64px 1fr auto;gap:14px;
+    padding:18px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .cart-row img{width:64px;height:64px;object-fit:cover;border-radius:2px;}
+  .cart-row h5{font-family:'Fraunces',serif;font-weight:500;font-size:1rem;color:var(--green-deep);margin-bottom:4px;}
+  .cart-row .unit-price{font-size:0.82rem;color:#7a7a6e;}
+  .cart-qty{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .cart-qty button{
+    width:24px;height:24px;border:1px solid var(--line);background:none;border-radius:50%;
+    cursor:pointer;font-size:0.9rem;color:var(--green-deep);line-height:1;
+  }
+  .cart-qty span{font-size:0.9rem;min-width:14px;text-align:center;}
+  .cart-row-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+  .cart-line-total{font-family:'Fraunces',serif;color:var(--green-deep);font-size:0.98rem;}
+  .cart-remove{background:none;border:none;cursor:pointer;color:#a08c74;font-size:0.78rem;text-decoration:underline;}
+  .cart-foot{border-top:1px solid var(--line);padding:22px 26px 28px;}
+  .cart-subtotal{display:flex;justify-content:space-between;font-size:1.02rem;margin-bottom:16px;}
+  .cart-subtotal strong{font-family:'Fraunces',serif;color:var(--green-deep);font-size:1.2rem;}
+  .cart-checkout-btn{
+    display:block;width:100%;text-align:center;
+    background:var(--green-deep);color:var(--ivory);
+    padding:15px;border:none;border-radius:2px;font-size:0.95rem;cursor:pointer;
+    transition:background .25s ease;
+  }
+  .cart-checkout-btn:hover{background:var(--green-mid);}
+  .cart-foot-note{font-size:0.78rem;color:#8a8a7e;text-align:center;margin-top:12px;}
+
+  /* ---------- PRODUCTS ---------- */
+  .products{background:var(--ivory-soft);}
+  .products-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .product-card{
+    background:var(--ivory);
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    transition:box-shadow .3s ease, transform .3s ease;
+  }
+  .product-card:hover{box-shadow:0 18px 34px rgba(31,58,46,0.1);transform:translateY(-3px);}
+  .product-thumb{aspect-ratio:4/3;overflow:hidden;background:var(--green-mid);position:relative;}
+  .product-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .product-card:hover .product-thumb img{transform:scale(1.05);}
+  .product-tag{
+    position:absolute;top:12px;left:12px;
+    background:rgba(246,241,231,0.94);color:var(--green-deep);
+    font-size:0.72rem;letter-spacing:0.03em;text-transform:uppercase;
+    padding:5px 10px;font-weight:600;
+  }
+  .product-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
+  .product-cat{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:0.85rem;margin-bottom:6px;}
+  .product-body h3{font-size:1.12rem;margin-bottom:8px;}
+  .product-body .desc{color:#5a5a4e;font-size:0.9rem;flex:1;margin-bottom:16px;}
+  .product-foot{display:flex;align-items:center;justify-content:space-between;}
+  .product-price{font-family:'Fraunces',serif;color:var(--green-deep);font-size:1.15rem;}
+  .add-cart-btn{
+    background:var(--green-deep);color:var(--ivory);
+    border:none;padding:10px 18px;border-radius:2px;
+    font-family:'Manrope',sans-serif;font-size:0.84rem;cursor:pointer;
+    transition:background .25s ease;
+  }
+  .add-cart-btn:hover{background:var(--green-mid);}
+  .add-cart-btn.added{background:var(--gold);}
+  .products-note{
+    margin-top:44px;text-align:center;color:#5a5a4e;font-size:0.92rem;
+  }
+
+  /* ---------- BILL & PAYMENT ---------- */
+  .billing{background:var(--ivory-soft);}
+  .billing-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+  .bill-box{
+    background:var(--ivory);border:1px solid var(--line);
+  }
+  .bill-box-head{
+    padding:22px 26px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .bill-box-head h3{font-size:1.2rem;}
+  .bill-appt{
+    padding:18px 26px;border-bottom:1px solid var(--line);
+    font-size:0.9rem;color:#5a5a4e;
+  }
+  .bill-appt.empty{font-style:italic;color:#8a8a7e;}
+  .bill-appt .k{color:var(--gold);font-family:'Fraunces',serif;font-style:italic;margin-right:6px;}
+  .bill-lines{padding:6px 26px;}
+  .bill-line{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:14px 0;border-bottom:1px dotted var(--line);font-size:0.92rem;
+  }
+  .bill-line .name{color:var(--charcoal);}
+  .bill-line .qty{color:#8a8a7e;font-size:0.82rem;}
+  .bill-empty-msg{padding:30px 0;text-align:center;color:#8a8a7e;font-size:0.9rem;}
+  .bill-totals{padding:18px 26px 24px;}
+  .bill-totals .row{display:flex;justify-content:space-between;font-size:0.92rem;padding:6px 0;color:#5a5a4e;}
+  .bill-totals .row.total{
+    font-family:'Fraunces',serif;font-size:1.3rem;color:var(--green-deep);
+    padding-top:14px;margin-top:8px;border-top:1px solid var(--line);
+  }
+  .pay-methods{display:flex;flex-direction:column;gap:12px;margin:22px 0 26px;}
+  .pay-method{
+    display:flex;align-items:flex-start;gap:14px;
+    border:1px solid var(--line);padding:16px 18px;cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .pay-method:has(input:checked){border-color:var(--gold);background:rgba(184,135,79,0.06);}
+  .pay-method input{width:auto;margin-top:3px;accent-color:var(--green-deep);}
+  .pay-method .pm-title{font-family:'Fraunces',serif;color:var(--green-deep);font-size:1rem;margin-bottom:3px;}
+  .pay-method .pm-desc{font-size:0.84rem;color:#7a7a6e;}
+  .upi-box{
+    display:none;margin:-6px 0 22px;padding:16px 18px;
+    background:var(--ivory-soft);border-left:3px solid var(--gold);font-size:0.86rem;color:#4a4a40;
+  }
+  .upi-box.show{display:block;}
+  .upi-box code{background:var(--ivory);padding:2px 6px;border:1px solid var(--line);font-size:0.84rem;}
+  #billNote{font-size:0.82rem;color:#7a7a6e;margin-top:14px;}
+
+  @media (max-width:860px){
+    .products-grid{grid-template-columns:1fr 1fr;}
+    .billing-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .products-grid{grid-template-columns:1fr;}
+    .cart-drawer{max-width:100%;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--green-deep);color:rgba(246,241,231,0.75);
+    padding:64px 0 28px;
+  }
+  .footer-top{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:48px;border-bottom:1px solid var(--line-light);
+  }
+  .footer-brand{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--ivory);margin-bottom:14px;}
+  .footer-brand span{color:var(--gold-soft);font-style:italic;}
+  footer h5{color:var(--gold-soft);font-size:0.85rem;margin-bottom:16px;letter-spacing:0.02em;}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.9rem;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;padding-top:24px;font-size:0.82rem;color:rgba(246,241,231,0.5);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero .wrap, .about-grid, .booking{grid-template-columns:1fr;}
+    .hero-visual{order:-1;aspect-ratio:16/10;}
+    .section-head{grid-template-columns:1fr;}
+    .service-card summary{grid-template-columns:56px 1fr 20px;row-gap:6px;}
+    .service-card .idx{display:none;}
+    .service-card .desc{grid-column:2/3;}
+    .service-card .price{grid-column:2/3;text-align:left;}
+    .service-detail{grid-template-columns:1fr;padding-left:0;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,180px);}
+    .g1{grid-column:1/3;grid-row:1/2;}
+    .g2{grid-column:1/2;grid-row:2/3;}
+    .g3{grid-column:2/3;grid-row:2/3;}
+    .g4{grid-column:1/3;grid-row:3/4;}
+    .testi-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .hero-stats{flex-wrap:wrap;}
+    .hero-stats div{flex:1 1 45%;margin-bottom:20px;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="gender-modal-overlay" id="genderModal">
+  <div class="gender-modal">
+    <span class="modal-kicker">Welcome to Samya Salon</span>
+    <h3 class="serif">Who are we styling today?</h3>
+    <p>Pick a starting point for your services — you can switch anytime.</p>
+    <div class="gender-modal-options">
+      <button onclick="chooseGender('her')">For Her</button>
+      <button onclick="chooseGender('him')">For Him</button>
+    </div>
+    <button class="gender-modal-skip" onclick="chooseGender('all')">Skip, show me everything</button>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-drawer">
+    <div class="cart-head">
+      <h3 class="serif">Your cart</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Your cart is empty.<br>Browse our products below.</div>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <button class="cart-checkout-btn" onclick="goToBilling()">Proceed to bill &amp; payment</button>
+      <p class="cart-foot-note">Prices include all Samya Salon products only — service charges are added on your bill at the salon.</p>
+    </div>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <div class="brand">Samya <span>Salon</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#products">Shop</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <button class="cart-btn" onclick="openCart()" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-count hidden" id="cartCount">0</span>
+      </button>
+      <a href="#booking" class="nav-cta">Book a visit</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="float-shape" style="width:120px;height:120px;top:14%;left:4%;background:radial-gradient(circle,var(--gold-soft),transparent 70%);animation:floatA 9s ease-in-out infinite;"></div>
+  <div class="float-shape" style="width:70px;height:70px;top:62%;left:9%;background:radial-gradient(circle,var(--blush),transparent 70%);animation:floatB 7s ease-in-out infinite;"></div>
+  <div class="float-shape" style="width:90px;height:90px;top:8%;right:6%;background:radial-gradient(circle,var(--green-mid),transparent 70%);opacity:.35;animation:floatB 10s ease-in-out infinite;"></div>
+  <div class="wrap">
+    <div class="hero-left">
+      <span class="hero-eyebrow" data-reveal>Bhavnagar's studio for hair, skin &amp; bridal beauty</span>
+      <h1 data-reveal>Beauty, brought back into balance.</h1>
+      <p data-reveal>Samya means balance — and that's the idea behind every appointment here. Considered cuts, unhurried skin rituals, and colour work that suits your life, not just the mirror.</p>
+      <div class="hero-actions" data-reveal>
+        <a href="#booking" class="btn-primary">Book your appointment</a>
+        <a href="#services" class="btn-text">See our services</a>
+      </div>
+      <div class="hero-stats" data-reveal>
+        <div><div class="num" data-count="12" data-suffix="">0</div><div class="label">years in Bhavnagar</div></div>
+        <div><div class="num" data-count="4.9" data-decimal="1">0</div><div class="label">average client rating</div></div>
+        <div><div class="num" data-count="30" data-suffix="+">0</div><div class="label">rituals &amp; treatments</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal="scale">
+      <img src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&w=1000&q=80" alt="Bright, minimal interior of Samya Salon with arched alcoves and styling chairs">
+      <div class="tag">"Every service begins with a five-minute consultation — no assumptions, just listening."</div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual" data-reveal="left"><img src="https://images.unsplash.com/photo-1629397685944-7073f5589754?auto=format&fit=crop&w=900&q=80" alt="Stylist at Samya Salon carefully curling a client's hair"></div>
+      <div data-reveal="right">
+        <span class="kicker">Our philosophy</span>
+        <h2>A salon built around how you actually want to feel.</h2>
+        <p>Samya Salon opened in 2013 with a simple belief: good beauty work should leave you feeling more like yourself, not less. We work in small, unhurried sessions, using products chosen for your hair and skin rather than what's trending that season.</p>
+        <p>Every stylist here trains continuously in colour theory, texture work, and skin science — because balance isn't a one-time look, it's a standard we hold ourselves to.</p>
+        <div class="about-values">
+          <div>
+            <h4>Considered, not rushed</h4>
+            <p>Appointments are paced so no one feels like they're on a conveyor belt.</p>
+          </div>
+          <div>
+            <h4>Products that suit you</h4>
+            <p>We match formulas to your hair and skin, not the other way round.</p>
+          </div>
+          <div>
+            <h4>Honest consultations</h4>
+            <p>If a look won't suit you or your hair's condition, we'll say so first.</p>
+          </div>
+          <div>
+            <h4>A calm space</h4>
+            <p>Natural light, quiet music, and no pressure to buy anything.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">What we offer</span>
+        <h2>Services &amp; rituals</h2>
+      </div>
+      <p>From a first-time trim to full bridal preparation. Tap any ritual to open its full explanation — what's included, how long it takes, and who it suits.</p>
+    </div>
+    <div class="gender-toggle">
+      <button class="gender-btn" data-gender-btn="her" onclick="chooseGender('her')">For Her</button>
+      <button class="gender-btn" data-gender-btn="him" onclick="chooseGender('him')">For Him</button>
+    </div>
+    <div class="services-list">
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1700760934268-8aa0ef52ce0a?auto=format&fit=crop&w=300&q=80" alt="Stylist cutting hair with scissors"></div>
+          <div class="idx">01</div>
+          <h3>Precision haircut &amp; style</h3>
+          <div class="desc">Cut and finished around your face shape and how you actually wear your hair day to day.</div>
+          <div class="price">₹800+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>We start with a short consultation about your hair's texture, growth pattern, and how much time you realistically spend styling at home. Your stylist cuts to work with that, not against it, then finishes with a wash and blow-dry so you leave with a style you can actually recreate.</p>
+            <p>Good for a routine trim, growing out an old cut, or a complete change of direction — we'll tell you honestly what will and won't suit your hair.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">45–60 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Consultation, wash, cut, blow-dry finish</span></div>
+            <div><span class="k">Best for</span><span class="v">Regular trims or a fresh new shape</span></div>
+            <div><span class="k">Add-on</span><span class="v">Deep conditioning, +₹300</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=300&q=80" alt="Colourist working on a client's hair"></div>
+          <div class="idx">02</div>
+          <h3>Colour &amp; balayage</h3>
+          <div class="desc">Root touch-ups, full colour, and hand-painted balayage using ammonia-free formulas.</div>
+          <div class="price">₹2,500+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Every colour service opens with a strand test and a conversation about upkeep — how often you're willing to come back, and how much maintenance you want at home. Balayage is hand-painted for a soft, grown-out look; full colour and root touch-ups use ammonia-free formulas gentler on Gujarat's climate and water.</p>
+            <p>We won't push a colour that will damage over-processed hair — if your hair needs a rebuilding treatment first, we'll say so before we start.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">1.5–3.5 hours, depending on service</span></div>
+            <div><span class="k">Includes</span><span class="v">Strand test, colour, gloss, blow-dry</span></div>
+            <div><span class="k">Best for</span><span class="v">Grey coverage, root touch-ups, dimension</span></div>
+            <div><span class="k">Add-on</span><span class="v">Olaplex bond rebuild, +₹700</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=300&q=80" alt="Client relaxing during a facial treatment"></div>
+          <div class="idx">03</div>
+          <h3>Signature facial ritual</h3>
+          <div class="desc">A 60-minute facial built around your skin's needs that week — hydration, brightening, or calming.</div>
+          <div class="price">₹1,800+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>No two facials here are identical. Your therapist checks in about how your skin is behaving that week — dry from the AC, congested from pollution, sensitive from a new product — and adjusts the ritual accordingly, using cleansing, steam, extraction where needed, massage, and a mask suited to that read.</p>
+            <p>You'll leave with a short at-home routine to hold the result, not a hard sell on a product wall.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">60 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Cleanse, steam, extraction, massage, mask</span></div>
+            <div><span class="k">Best for</span><span class="v">Dull, congested, or stressed skin</span></div>
+            <div><span class="k">Add-on</span><span class="v">LED light therapy, +₹500</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=300&q=80" alt="Bride in traditional red and gold bridal makeup"></div>
+          <div class="idx">04</div>
+          <h3>Bridal &amp; occasion styling</h3>
+          <div class="desc">Trial session included, plus on-the-day hair, makeup, and draping for the full event.</div>
+          <div class="price">₹15,000+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Booking starts with a trial four to six weeks before the event, where we test hair and makeup against your outfit and jewellery under real lighting, and adjust until it's right — no surprises on the day. On the day itself, your stylist arrives with a full kit for hair, makeup, and saree or lehenga draping.</p>
+            <p>For multi-day weddings, we can quote separately for mehndi, sangeet, and reception looks so you're not paying for one big package you don't need.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">Trial: 90 min · Event day: 3–4 hours</span></div>
+            <div><span class="k">Includes</span><span class="v">Trial, hair, makeup, draping, touch-up kit</span></div>
+            <div><span class="k">Best for</span><span class="v">Brides &amp; family, engagements, receptions</span></div>
+            <div><span class="k">Add-on</span><span class="v">Extra function look, +₹5,000 each</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=300&q=80" alt="Nail technician giving a client a manicure"></div>
+          <div class="idx">05</div>
+          <h3>Manicure &amp; pedicure</h3>
+          <div class="desc">Classic or gel finish, with an optional 15-minute hand and foot massage.</div>
+          <div class="price">₹900+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Nails are shaped, cuticles tidied, and hands or feet exfoliated before polish — classic for a two-week finish, or gel if you want it to hold through wedding season. All tools are sterilised between clients as standard, not as an upsell.</p>
+            <p>Add the 15-minute massage if you have the time; most people say it's the part they didn't know they needed.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">45 minutes (60 with massage)</span></div>
+            <div><span class="k">Includes</span><span class="v">Shape, cuticle care, exfoliation, polish</span></div>
+            <div><span class="k">Best for</span><span class="v">Regular upkeep or event prep</span></div>
+            <div><span class="k">Add-on</span><span class="v">Hand &amp; foot massage, +₹400</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="her">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1602549179763-ce6c9df961b7?auto=format&fit=crop&w=300&q=80" alt="Close-up of smooth, straight hair"></div>
+          <div class="idx">06</div>
+          <h3>Keratin &amp; smoothing</h3>
+          <div class="desc">Frizz-control treatments suited to Gujarat's humid climate, lasting up to five months.</div>
+          <div class="price">₹4,500+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>A bonding treatment that coats each strand to cut frizz and cut down your daily styling time — genuinely useful given the humidity here. We choose the strength of the formula based on your hair's texture and how much smoothness you actually want, since not everyone wants pin-straight results.</p>
+            <p>Results build gradually and typically last three to five months depending on hair type and how it's washed and treated at home.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">2–3 hours, depending on hair length</span></div>
+            <div><span class="k">Includes</span><span class="v">Wash, keratin application, sealing, finish</span></div>
+            <div><span class="k">Best for</span><span class="v">Frizzy, humidity-affected, or thick hair</span></div>
+            <div><span class="k">Care</span><span class="v">No wash or tie-up for 48 hours after</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=300&q=80" alt="Man sitting in a barber's chair for a haircut"></div>
+          <div class="idx">07</div>
+          <h3>Men's haircut &amp; style</h3>
+          <div class="desc">Clipper and scissor cuts finished with a proper wash and style — not a rushed ten-minute trim.</div>
+          <div class="price">₹400+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>We ask how you actually maintain your hair at home before we cut, so the shape still works two weeks later — not just on the day you leave the chair. Every cut includes a proper wash, a scalp massage, and a styled finish, whether you want something sharp and short or a bit more length on top.</p>
+            <p>Bring a reference photo if you have one, or just describe the vibe — we'll tell you honestly if it'll suit your hair type.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">30–40 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Consultation, wash, cut, style</span></div>
+            <div><span class="k">Best for</span><span class="v">Regular grooming or a new look</span></div>
+            <div><span class="k">Add-on</span><span class="v">Head massage, +₹200</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=300&q=80" alt="Barber trimming a client's beard"></div>
+          <div class="idx">08</div>
+          <h3>Beard trim &amp; shave</h3>
+          <div class="desc">Sharp shaping with clippers and blade, finished with a hot-towel and skin balm.</div>
+          <div class="price">₹300+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Your beard is shaped to your face and how thick it grows — cleaned up along the neck and cheek lines, then finished with a straight-razor edge if you want it crisp. A hot towel and balm at the end keeps skin from getting irritated, especially useful in Gujarat's dry season.</p>
+            <p>First time growing one out? Ask about a shaping consultation instead of a full trim.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">20–25 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Trim, shape, hot towel, balm</span></div>
+            <div><span class="k">Best for</span><span class="v">Maintenance or a fresh shape</span></div>
+            <div><span class="k">Add-on</span><span class="v">Full clean shave, +₹150</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=300&q=80" alt="Barber styling a client's hair with scissors"></div>
+          <div class="idx">09</div>
+          <h3>Men's hair colour</h3>
+          <div class="desc">Grey coverage or a subtle tone shift, using formulas gentle on skin and scalp.</div>
+          <div class="price">₹1,200+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Most men come in for grey coverage or to tone down brassiness rather than a dramatic colour change, so we keep it natural-looking by default — a shade or two off your base, not a flat block of colour. A patch test is done first if it's your first time colouring with us.</p>
+            <p>Want something bolder? We can do that too — just say so at the consultation.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">45–60 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Patch test, colour application, wash, style</span></div>
+            <div><span class="k">Best for</span><span class="v">Grey coverage or subtle tone correction</span></div>
+            <div><span class="k">Care</span><span class="v">Avoid washing for 24 hours after</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?auto=format&fit=crop&w=300&q=80" alt="Barber giving a grooming treatment"></div>
+          <div class="idx">10</div>
+          <h3>Head massage &amp; grooming ritual</h3>
+          <div class="desc">A stress-relief head, neck, and shoulder massage paired with a light grooming refresh.</div>
+          <div class="price">₹600+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>A slower-paced session built for unwinding — warm oil massage across the scalp, neck, and shoulders to ease tension, followed by a quick clean-up of hairline, ears, and eyebrows so you leave looking as fresh as you feel.</p>
+            <p>Popular as a pre-weekend or pre-event reset, and often booked alongside a haircut.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">40 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Oil massage, hairline &amp; ear clean-up</span></div>
+            <div><span class="k">Best for</span><span class="v">Stress relief and event prep</span></div>
+            <div><span class="k">Add-on</span><span class="v">Combine with haircut, save ₹100</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1567721971759-12402aedabf0?auto=format&fit=crop&w=300&q=80" alt="Man doing a skincare routine at the sink"></div>
+          <div class="idx">11</div>
+          <h3>Men's facial &amp; skin care</h3>
+          <div class="desc">A cleansing, de-tan facial built for skin that deals with sun, sweat, and shaving.</div>
+          <div class="price">₹1,200+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Most men's skin trouble here comes down to a mix of sun exposure, sweat, and daily shaving — so this facial focuses on deep cleansing, de-tanning, and calming razor-irritated skin rather than a generic spa treatment. We check in on how your skin's been reacting before choosing the mask and massage oils.</p>
+            <p>A good option before an event, or just every few weeks if you're out in the sun a lot for work.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">45 minutes</span></div>
+            <div><span class="k">Includes</span><span class="v">Cleanse, scrub, massage, de-tan mask</span></div>
+            <div><span class="k">Best for</span><span class="v">Sun exposure, razor irritation, dull skin</span></div>
+            <div><span class="k">Add-on</span><span class="v">Back &amp; shoulder de-tan, +₹500</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card" data-gender="him">
+        <summary>
+          <div class="service-thumb"><img src="https://images.unsplash.com/photo-1744804298516-991bf12847c8?auto=format&fit=crop&w=300&q=80" alt="Groom posing in wedding attire"></div>
+          <div class="idx">12</div>
+          <h3>Groom's styling package</h3>
+          <div class="desc">A complete pre-wedding grooming plan plus on-the-day hair and beard styling for the groom.</div>
+          <div class="price">₹8,000+</div>
+          <span class="service-chevron"></span>
+        </summary>
+        <div class="service-detail">
+          <div>
+            <p>Booked a few weeks out, this covers a short pre-wedding grooming plan — skin, hair, and beard — building up to the big day, then on-the-day styling to match your sherwani or suit: haircut, beard shaping, and hair styling with touch-ups on standby.</p>
+            <p>Can be paired with your partner's bridal package if you're booking together.</p>
+          </div>
+          <div class="service-facts">
+            <div><span class="k">Duration</span><span class="v">Prep sessions + 2 hours on event day</span></div>
+            <div><span class="k">Includes</span><span class="v">Pre-wedding grooming plan, day-of styling</span></div>
+            <div><span class="k">Best for</span><span class="v">Grooms &amp; groomsmen</span></div>
+            <div><span class="k">Add-on</span><span class="v">Extra function look, +₹2,000 each</span></div>
+          </div>
+        </div>
+      </details>
+
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">Inside the studio</span>
+        <h2>A look around Samya</h2>
+      </div>
+      <p>A quiet, plant-filled space in the heart of the city, designed for long unhurried appointments.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g1" data-reveal="scale"><img src="https://images.unsplash.com/photo-1700760934268-8aa0ef52ce0a?auto=format&fit=crop&w=900&q=80" alt="Stylist cutting a client's hair with scissors"></div>
+      <div class="g2" data-reveal="scale"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Client relaxing during a facial treatment"></div>
+      <div class="g3" data-reveal="scale"><img src="https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&w=600&q=80" alt="Close-up of a round brush styling blonde hair"></div>
+      <div class="g4" data-reveal="scale"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&q=80" alt="Hairstylist blow-drying a client's hair"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section products" id="products">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">Take Samya home</span>
+        <h2>Products made by Samya Salon</h2>
+      </div>
+      <p>The same formulas your stylist reaches for in the chair — bottled for your bathroom shelf. Add what you need to your cart and settle it along with your appointment.</p>
+    </div>
+    <div class="products-grid" id="productsGrid" data-reveal-group></div>
+    <p class="products-note">All Samya-brand products are made in small batches for us and sold only in-studio and here on our website.</p>
+  </div>
+</section>
+
+<section class="section team" id="team">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">The people behind it</span>
+        <h2>Meet the Samya team</h2>
+      </div>
+      <p>Every stylist and therapist here trains continuously — in colour theory, texture work, skin science, and modern grooming.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Portrait of Samya Salon senior hairstylist">
+        <div class="team-info"><h4>Kavita Shah</h4><p>Senior Stylist &amp; Colour Lead</p></div>
+      </div>
+      <div class="team-card" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=500&q=80" alt="Portrait of Samya Salon bridal specialist">
+        <div class="team-info"><h4>Meera Joshi</h4><p>Bridal &amp; Skin Specialist</p></div>
+      </div>
+      <div class="team-card" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=500&q=80" alt="Portrait of Samya Salon senior barber">
+        <div class="team-info"><h4>Rohan Mehta</h4><p>Senior Barber &amp; Grooming Lead</p></div>
+      </div>
+      <div class="team-card" data-reveal="scale">
+        <img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=500&q=80" alt="Portrait of Samya Salon men's stylist">
+        <div class="team-info"><h4>Aditya Rao</h4><p>Men's Stylist &amp; Colour Specialist</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">Client notes</span>
+        <h2>What people say after visiting</h2>
+      </div>
+      <p>Real feedback, shared with permission, from clients across Bhavnagar.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-reveal>
+        <p class="quote">"I've had bad balayage before. This was the first time someone actually listened to how damaged my hair was before touching it."</p>
+        <div class="who"><strong>Priya M.</strong> — Colour client, 3 years</div>
+      </div>
+      <div class="testi-card" data-reveal>
+        <p class="quote">"My bridal trial felt like a real conversation, not a sales pitch. On the day, everything ran exactly to plan."</p>
+        <div class="who"><strong>Ananya S.</strong> — Bridal client</div>
+      </div>
+      <div class="testi-card" data-reveal>
+        <p class="quote">"The facial ritual is genuinely different each visit depending on my skin that week. Small thing, but it shows they're paying attention."</p>
+        <div class="who"><strong>Ritu K.</strong> — Skin client, 5 years</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">Before you book</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <p>Still deciding? Here's what people usually ask before their first visit.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item">
+        <summary><span>Do I need to book in advance, or can I walk in?</span><span class="faq-chevron"></span></summary>
+        <div class="faq-answer"><p>Walk-ins are welcome for simple services like haircuts or manicures, but weekends fill up fast. For colour, keratin, or bridal services, we'd recommend booking at least a few days ahead so we can plan the time properly.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>How far in advance should I book a bridal trial?</span><span class="faq-chevron"></span></summary>
+        <div class="faq-answer"><p>Four to six weeks before your event is ideal. It gives us time to test looks against your outfit and jewellery, and to make adjustments without any last-minute pressure.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>What if I need to reschedule or cancel?</span><span class="faq-chevron"></span></summary>
+        <div class="faq-answer"><p>Just call or WhatsApp us at +91 94099 37156 as early as you can. We ask for at least a few hours' notice so we can offer the slot to someone else.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Do you offer services for men too?</span><span class="faq-chevron"></span></summary>
+        <div class="faq-answer"><p>Yes — use the "For Him" toggle in the Services section for haircuts, beard grooming, colour, facials, and our groom's styling package.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Are your colour and keratin products safe for sensitive skin?</span><span class="faq-chevron"></span></summary>
+        <div class="faq-answer"><p>We use ammonia-free colour formulas and always recommend a patch test if it's your first time colouring with us or if you have known sensitivities. Just mention it during your consultation.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="wrap booking">
+    <div class="booking-info">
+      <span class="kicker">Visit us</span>
+      <h2>Book your appointment</h2>
+      <p>Tell us what you're after and preferred timing — our front desk will confirm within a few hours.</p>
+      <div class="gender-toggle" style="margin-bottom:28px;">
+        <button class="gender-btn" data-gender-btn="her" onclick="chooseGender('her')">For Her</button>
+        <button class="gender-btn" data-gender-btn="him" onclick="chooseGender('him')">For Him</button>
+      </div>
+      <div class="info-line"><div class="k">Address</div><div class="v">34/A Sheshwati Complex, Wahgawadi Road, Bhavnagar, Gujarat</div></div>
+      <div class="info-line"><div class="k">Hours</div><div class="v">Tue – Sun, 10:00 AM – 8:00 PM · Closed Mondays</div></div>
+      <div class="info-line"><div class="k">Phone</div><div class="v">+91 94099 37156</div></div>
+      <div class="info-line"><div class="k">Email</div><div class="v">nisheettrivedi@gmail.com</div></div>
+    </div>
+    <form onsubmit="handleBooking(event)">
+      <div class="form-row">
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" required></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service">
+            <optgroup label="For Her" data-group="her">
+              <option>Haircut &amp; style</option>
+              <option>Colour &amp; balayage</option>
+              <option>Signature facial</option>
+              <option>Bridal &amp; occasion styling</option>
+              <option>Manicure &amp; pedicure</option>
+              <option>Keratin &amp; smoothing</option>
+            </optgroup>
+            <optgroup label="For Him" data-group="him">
+              <option>Men's haircut &amp; style</option>
+              <option>Beard trim &amp; shave</option>
+              <option>Men's hair colour</option>
+              <option>Head massage &amp; grooming ritual</option>
+              <option>Men's facial &amp; skin care</option>
+              <option>Groom's styling package</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field"><label for="date">Preferred date</label><input id="date" type="date"></div>
+      </div>
+      <div class="field">
+        <label for="time">Preferred time</label>
+        <select id="time">
+          <option value="">Select a time</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+          <option>5:00 PM</option>
+          <option>6:00 PM</option>
+          <option>7:00 PM</option>
+        </select>
+      </div>
+      <div class="field"><label for="notes">Anything we should know</label><textarea id="notes" placeholder="Hair history, skin concerns, timing preferences..."></textarea></div>
+      <button type="submit" class="submit-btn">Request appointment</button>
+      <p class="form-note" id="formNote">We'll confirm your slot by phone or email within a few hours.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section billing" id="billing">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="kicker">Settle up</span>
+        <h2>Your bill &amp; payment</h2>
+      </div>
+      <p>Once you've booked your appointment and added any products, review your bill here and choose how you'd like to pay.</p>
+    </div>
+    <div class="billing-grid">
+      <div class="bill-box" data-reveal="left">
+        <div class="bill-box-head"><h3 class="serif">Bill summary</h3></div>
+        <div class="bill-appt empty" id="billAppt">No appointment request submitted yet — fill in the booking form above first.</div>
+        <div class="bill-lines" id="billLines">
+          <div class="bill-empty-msg">No products added yet. <a href="#products" style="text-decoration:underline;">Shop Samya products</a></div>
+        </div>
+        <div class="bill-totals">
+          <div class="row"><span>Products subtotal</span><span id="billProductsTotal">₹0</span></div>
+          <div class="row"><span>Service charge</span><span>Confirmed &amp; billed at salon</span></div>
+          <div class="row total"><span>Amount payable now</span><span id="billGrandTotal">₹0</span></div>
+        </div>
+      </div>
+
+      <div data-reveal="right">
+        <h3 class="serif" style="font-size:1.3rem;margin-bottom:16px;">Choose a payment method</h3>
+        <div class="pay-methods">
+          <label class="pay-method">
+            <input type="radio" name="payMethod" value="upi" checked onchange="onPayMethodChange()">
+            <div><div class="pm-title">UPI</div><div class="pm-desc">Pay instantly via GPay, PhonePe, Paytm or any UPI app.</div></div>
+          </label>
+          <label class="pay-method">
+            <input type="radio" name="payMethod" value="card" onchange="onPayMethodChange()">
+            <div><div class="pm-title">Card</div><div class="pm-desc">Pay by debit or credit card at the counter when you visit.</div></div>
+          </label>
+          <label class="pay-method">
+            <input type="radio" name="payMethod" value="cash" onchange="onPayMethodChange()">
+            <div><div class="pm-title">Cash at salon</div><div class="pm-desc">Settle your bill in cash when you arrive for your appointment.</div></div>
+          </label>
+        </div>
+        <div class="upi-box show" id="upiBox">
+          Pay to UPI ID <code>samyasalon@okicici</code> and note your name as reference. On a phone, the button below opens your UPI app with the amount filled in.
+        </div>
+        <button class="submit-btn" id="payBtn" style="width:100%;" onclick="handlePayment()">Pay &amp; send bill to Samya Salon</button>
+        <p id="billNote">You'll get a confirmation of your bill; payment via UPI or card is completed with the salon directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Samya <span>Salon</span></div>
+        <p style="font-size:0.9rem;max-width:280px;">A studio for hair, skin, and bridal beauty in the heart of Bhavnagar — built on balance, not trends.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li></ul>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul><li>34/A Sheshwati Complex</li><li>Wahgawadi Road, Bhavnagar</li><li>Tue–Sun, 10–8</li></ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul><li><a href="#">Instagram</a></li><li><a href="tel:+919409937156">+91 94099 37156</a></li><li><a href="mailto:nisheettrivedi@gmail.com">nisheettrivedi@gmail.com</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Samya Salon. All rights reserved.</span>
+      <span>Bhavnagar, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const SALON_EMAIL = "nisheettrivedi@gmail.com";
+
+  function chooseGender(gender){
+    const overlay = document.getElementById('genderModal');
+    const cards = document.querySelectorAll('.service-card');
+    const btns = document.querySelectorAll('.gender-btn');
+    const serviceSelect = document.getElementById('service');
+    const optgroups = serviceSelect ? serviceSelect.querySelectorAll('optgroup') : [];
+
+    cards.forEach(card => {
+      const cardGender = card.getAttribute('data-gender');
+      const visible = (gender === 'all') || (cardGender === gender);
+      card.style.display = visible ? '' : 'none';
+      if(!visible){ card.open = false; }
+    });
+
+    btns.forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-gender-btn') === gender);
+    });
+
+    optgroups.forEach(group => {
+      const groupGender = group.getAttribute('data-group');
+      const visible = (gender === 'all') || (groupGender === gender);
+      group.hidden = !visible;
+      group.disabled = !visible;
+    });
+    if(serviceSelect){
+      const firstVisible = serviceSelect.querySelector('optgroup:not([hidden]) option');
+      if(firstVisible){ serviceSelect.value = firstVisible.value || firstVisible.textContent; }
+    }
+
+    overlay.classList.remove('show');
+  }
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+    el.style.setProperty('--i', i % 8);
+    revealObserver.observe(el);
+  });
+
+  function animateCounter(el){
+    const target = parseFloat(el.getAttribute('data-count'));
+    const decimals = parseInt(el.getAttribute('data-decimal') || '0', 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1400;
+    const startTime = performance.now();
+    function step(now){
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = target * eased;
+      el.textContent = value.toFixed(decimals) + (progress >= 1 ? suffix : '');
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.num[data-count]').forEach(el => counterObserver.observe(el));
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.getElementById('genderModal').classList.add('show');
+    }, 900);
+  });
+</script>
+<script>
+
+  function handleBooking(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const notes = document.getElementById('notes').value.trim();
+    const note = document.getElementById('formNote');
+
+    const subject = `New Appointment Request — ${name || 'Samya Salon website'}`;
+    const bodyLines = [
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Service: ${service}`,
+      `Preferred date: ${date || 'Not specified'}`,
+      `Preferred time: ${time || 'Not specified'}`,
+      `Notes: ${notes || '—'}`
+    ];
+    const body = bodyLines.join('\n');
+
+    const mailtoUrl = `mailto:${SALON_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    note.textContent = "Opening your email app to send the request to Samya Salon…";
+    note.style.color = '#b8874f';
+
+    window.location.href = mailtoUrl;
+
+    setTimeout(() => {
+      note.textContent = "If your email app didn't open, please call or WhatsApp us at +91 94099 37156.";
+    }, 2500);
+
+    e.target.reset();
+  }
+</script>
+
+<script>
+  /* ================= PRODUCTS & CART ================= */
+
+  const PRODUCTS = [
+    {
+      id: 'p1',
+      name: 'Balance Nourish Shampoo',
+      cat: 'Haircare',
+      tag: 'Bestseller',
+      price: 495,
+      desc: 'Our sulphate-light everyday shampoo, formulated in-studio to suit Bhavnagar\'s hard water and climate.',
+      img: 'https://images.unsplash.com/photo-1600428853876-fb5a850b444a?auto=format&fit=crop&w=500&q=80'
+    },
+    {
+      id: 'p2',
+      name: 'Balance Repair Conditioner',
+      cat: 'Haircare',
+      tag: '',
+      price: 545,
+      desc: 'A lightweight conditioner that pairs with our Nourish Shampoo to smooth colour-treated or dry hair.',
+      img: 'https://images.unsplash.com/photo-1585232004423-2b8c22a2f1e6?auto=format&fit=crop&w=500&q=80'
+    },
+    {
+      id: 'p3',
+      name: 'Samya Bond-Rebuild Mask',
+      cat: 'Haircare',
+      tag: 'Salon favourite',
+      price: 850,
+      desc: 'The same bond-rebuilding mask your colourist uses after a balayage or keratin session, sized for home.',
+      img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80'
+    },
+    {
+      id: 'p4',
+      name: 'Calm Hydration Face Serum',
+      cat: 'Skincare',
+      tag: 'New',
+      price: 999,
+      desc: 'A fragrance-free hydrating serum developed with our facial therapists for congested, AC-dried skin.',
+      img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80'
+    },
+    {
+      id: 'p5',
+      name: 'Samya Gentle Cleansing Gel',
+      cat: 'Skincare',
+      tag: '',
+      price: 650,
+      desc: 'A soap-free daily cleanser used to open every facial ritual at Samya — gentle enough for sensitive skin.',
+      img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80'
+    },
+    {
+      id: 'p6',
+      name: 'Grooming Ritual Beard Oil',
+      cat: "Men's grooming",
+      tag: '',
+      price: 425,
+      desc: 'Lightweight, non-greasy beard oil used to finish every men\'s grooming and groom\'s styling appointment.',
+      img: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=500&q=80'
+    }
+  ];
+
+  const CART_KEY = 'samya_cart_v1';
+  const APPT_KEY = 'samya_last_appointment_v1';
+
+  function loadCart(){
+    try{ return JSON.parse(localStorage.getItem(CART_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function saveCart(cart){
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }
+  function formatINR(n){
+    return '₹' + Number(n).toLocaleString('en-IN');
+  }
+
+  function renderProducts(){
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = PRODUCTS.map((p, i) => `
+      <div class="product-card" data-reveal="scale" style="--i:${i % 8}">
+        <div class="product-thumb">
+          <img src="${p.img}" alt="${p.name}">
+          ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
+        </div>
+        <div class="product-body">
+          <span class="product-cat">${p.cat}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="product-foot">
+            <span class="product-price">${formatINR(p.price)}</span>
+            <button class="add-cart-btn" data-product="${p.id}" onclick="addToCart('${p.id}', this)">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // re-observe newly injected reveal elements
+    grid.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+  }
+
+  function addToCart(id, btn){
+    const cart = loadCart();
+    cart[id] = (cart[id] || 0) + 1;
+    saveCart(cart);
+    renderCart();
+    if(btn){
+      const original = btn.textContent;
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('added'); }, 1200);
+    }
+    openCart();
+  }
+
+  function changeQty(id, delta){
+    const cart = loadCart();
+    if(!cart[id]) return;
+    cart[id] += delta;
+    if(cart[id] <= 0) delete cart[id];
+    saveCart(cart);
+    renderCart();
+  }
+
+  function removeFromCart(id){
+    const cart = loadCart();
+    delete cart[id];
+    saveCart(cart);
+    renderCart();
+  }
+
+  function cartEntries(){
+    const cart = loadCart();
+    return Object.keys(cart).map(id => {
+      const product = PRODUCTS.find(p => p.id === id);
+      return product ? { ...product, qty: cart[id] } : null;
+    }).filter(Boolean);
+  }
+
+  function cartTotal(){
+    return cartEntries().reduce((sum, item) => sum + item.price * item.qty, 0);
+  }
+
+  function renderCart(){
+    const items = cartEntries();
+    const wrap = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const subtotalEl = document.getElementById('cartSubtotal');
+
+    const totalQty = items.reduce((s, i) => s + i.qty, 0);
+    countEl.textContent = totalQty;
+    countEl.classList.toggle('hidden', totalQty === 0);
+
+    if(items.length === 0){
+      wrap.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Browse our products below.</div>';
+    } else {
+      wrap.innerHTML = items.map(item => `
+        <div class="cart-row">
+          <img src="${item.img}" alt="${item.name}">
+          <div>
+            <h5>${item.name}</h5>
+            <div class="unit-price">${formatINR(item.price)} each</div>
+            <div class="cart-qty">
+              <button onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="cart-row-right">
+            <div class="cart-line-total">${formatINR(item.price * item.qty)}</div>
+            <button class="cart-remove" onclick="removeFromCart('${item.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    subtotalEl.textContent = formatINR(cartTotal());
+    renderBill();
+  }
+
+  function openCart(){
+    document.getElementById('cartOverlay').classList.add('show');
+  }
+  function closeCart(){
+    document.getElementById('cartOverlay').classList.remove('show');
+  }
+  function goToBilling(){
+    closeCart();
+    document.getElementById('billing').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ================= BILL & PAYMENT ================= */
+
+  function renderBill(){
+    const items = cartEntries();
+    const linesWrap = document.getElementById('billLines');
+    const productsTotalEl = document.getElementById('billProductsTotal');
+    const grandTotalEl = document.getElementById('billGrandTotal');
+    const apptEl = document.getElementById('billAppt');
+
+    if(items.length === 0){
+      linesWrap.innerHTML = '<div class="bill-empty-msg">No products added yet. <a href="#products" style="text-decoration:underline;">Shop Samya products</a></div>';
+    } else {
+      linesWrap.innerHTML = items.map(item => `
+        <div class="bill-line">
+          <span class="name">${item.name} <span class="qty">× ${item.qty}</span></span>
+          <span>${formatINR(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+    }
+    const total = cartTotal();
+    productsTotalEl.textContent = formatINR(total);
+    grandTotalEl.textContent = formatINR(total);
+
+    let appt = null;
+    try{ appt = JSON.parse(localStorage.getItem(APPT_KEY)); } catch(e){}
+    if(appt){
+      apptEl.classList.remove('empty');
+      apptEl.innerHTML = `
+        <div><span class="k">Name</span>${appt.name || '—'}</div>
+        <div><span class="k">Service</span>${appt.service || '—'}</div>
+        <div><span class="k">Date</span>${appt.date || 'To be confirmed'} ${appt.time ? 'at ' + appt.time : ''}</div>
+      `;
+    } else {
+      apptEl.classList.add('empty');
+      apptEl.textContent = 'No appointment request submitted yet — fill in the booking form above first.';
+    }
+  }
+
+  function onPayMethodChange(){
+    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    const upiBox = document.getElementById('upiBox');
+    const payBtn = document.getElementById('payBtn');
+    upiBox.classList.toggle('show', method === 'upi');
+    if(method === 'upi'){
+      payBtn.textContent = 'Pay with UPI & send bill';
+    } else if(method === 'card'){
+      payBtn.textContent = 'Confirm bill — pay by card at salon';
+    } else {
+      payBtn.textContent = 'Confirm bill — pay cash at salon';
+    }
+  }
+
+  function handlePayment(){
+    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    const items = cartEntries();
+    const total = cartTotal();
+    const note = document.getElementById('billNote');
+
+    let appt = null;
+    try{ appt = JSON.parse(localStorage.getItem(APPT_KEY)); } catch(e){}
+
+    const lines = [
+      `Payment method: ${method.toUpperCase()}`,
+      '',
+      'Appointment:',
+      appt ? `  ${appt.name || ''} — ${appt.service || ''} on ${appt.date || 'TBC'} ${appt.time || ''}` : '  No appointment submitted yet',
+      '',
+      'Products:',
+      items.length ? items.map(i => `  ${i.name} × ${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n') : '  None',
+      '',
+      `Amount payable: ${formatINR(total)}`
+    ];
+    const body = lines.join('\n');
+    const subject = `Bill & Payment — ${appt && appt.name ? appt.name : 'Samya Salon website'}`;
+
+    if(method === 'upi'){
+      // Attempt a real UPI deep link (works on mobile UPI apps); amount only makes sense if there's a product total
+      if(total > 0){
+        const upiUrl = `upi://pay?pa=samyasalon@okicici&pn=Samya%20Salon&am=${total}&cu=INR&tn=${encodeURIComponent('Samya Salon bill - ' + (appt && appt.name ? appt.name : 'Guest'))}`;
+        window.location.href = upiUrl;
+      }
+    }
+
+    const mailtoUrl = `mailto:${SALON_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setTimeout(() => { window.location.href = mailtoUrl; }, total > 0 && method === 'upi' ? 800 : 0);
+
+    note.textContent = method === 'upi'
+      ? "Opening your UPI app to pay, and your email app to send this bill to Samya Salon…"
+      : "Opening your email app to send this bill to Samya Salon. You'll settle payment at the salon.";
+    note.style.color = '#b8874f';
+  }
+
+  /* Capture appointment details from the booking form into the bill */
+  const originalHandleBooking = handleBooking;
+  handleBooking = function(e){
+    const appt = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      service: document.getElementById('service').value,
+      date: document.getElementById('date').value,
+      time: document.getElementById('time').value
+    };
+    localStorage.setItem(APPT_KEY, JSON.stringify(appt));
+    originalHandleBooking(e);
+    renderBill();
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    renderCart();
+  });
+</script>
+
+</body>
+</html>
